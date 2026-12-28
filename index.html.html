@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BI1131020 刁筱諭 - 澎湖風光與我們的藍調時光</title>
+    <style>
+        :root {
+            --primary-color: #0077b6;
+            --secondary-color: #00b4d8;
+            --accent-color: #caf0f8;
+            --dark-color: #03045e;
+            --text-color: #2b2d42;
+            --bg-light: #f8f9fa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* 導覽列 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(3, 4, 94, 0.9);
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        nav .nav-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* 頁頭橫幅 Header */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(3, 4, 94, 0.5), rgba(0, 119, 182, 0.6)), 
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        .scroll-down {
+            margin-top: 2rem;
+            color: #fff;
+            text-decoration: none;
+            border: 2px solid #fff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-down:hover {
+            background-color: #fff;
+            color: var(--dark-color);
+        }
+
+        /* 區塊通用樣式 */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* 圖文網格與卡片 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .card-content p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* 我們的藍調時光 區塊特色 */
+        #our-blues {
+            background-color: #edf2f4;
+            border-radius: 20px;
+            margin-top: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .intro-box {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: #4a5568;
+        }
+
+        /* 頁尾 Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* 響應式調整 */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            header h2 { font-size: 1.3rem; }
+            nav { flex-direction: column; gap: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav>
+        <div class="nav-title">BI1131020 刁筱諭</div>
+        <ul>
+            <li><a href="#penghu">澎湖風光</a></li>
+            <li><a href="#our-blues">我們的藍調時光</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主頁頭 -->
+    <header>
+        <h1>BI1131020 刁筱諭</h1>
+        <h2>澎湖風光 × 我們的藍調時光</h2>
+        <a href="#penghu" class="scroll-down">探索島嶼之美</a>
+    </header>
+
+    <!-- 區塊一：澎湖風光 -->
+    <section id="penghu">
+        <h2 class="section-title">澎湖風光</h2>
+        <div class="intro-box">
+            <p>澎湖擁有豐富的自然景致與人文地景，湛藍的大海、獨特的柱狀玄武岩與雙心石滬，構成了台灣最迷人的海島風光。</p>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" alt="雙心石滬">
+                <div class="card-content">
+                    <h3>七美 雙心石滬</h3>
+                    <p>利用潮汐差捕魚的傳統石滬，兩座心型交疊的造型成為浪漫的指標地標，象徵著永恆與守護。</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="奎壁山摩西分海">
+                <div class="card-content">
+                    <h3>奎壁山 摩西分海</h3>
+                    <p>退潮時，海水會緩緩向兩旁退去，露出Ｓ型玄武岩礫石步道，宛如現代版摩西分海奇景。</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="大菓葉柱狀玄武岩">
+                <div class="card-content">
+                    <h3>大菓葉 柱狀玄武岩</h3>
+                    <p>千萬年熔岩冷卻形成的壯觀柱狀岩壁，雨後池水倒映出雄偉岩壁，呈現出寧靜而宏偉的自然美感。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 區塊二：我們的藍調時光 -->
+    <section id="our-blues">
+        <h2 class="section-title">我們的藍調時光</h2>
+        <div class="intro-box">
+            <p>每當夕陽西下，天空轉為沉穩而溫柔的深藍色，這便是屬於島嶼的「藍調時光」。在這裡，時間放慢了腳步，撫平生活的疲憊。</p>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80" alt="暮光海岸">
+                <div class="card-content">
+                    <h3>暮光海岸的微風</h3>
+                    <p>站在海邊聆聽浪濤聲，微風拂過臉頰，蔚藍與海水的交界處紀錄著最純粹的平靜。</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="漁港藍調">
+                <div class="card-content">
+                    <h3>漁港夜幕與燈火</h3>
+                    <p>當夜幕低垂，漁船上的點點燈火與深藍天空交織，勾勒出島嶼歲月靜好的日常景象。</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=800&q=80" alt="藍調沙灘漫步">
+                <div class="card-content">
+                    <h3>沙灘上的深藍回憶</h3>
+                    <p>赤腳踩在細緻的沙灘上，留下一串串足跡，將所有的歡笑與故事留在這片璀璨藍調之中。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <p>© 2026 BI1131020 刁筱諭. All Rights Reserved.</p>
+        <p>一頁式網頁作品 - 澎湖風光與我們的藍調時光</p>
+    </footer>
+
+</body>
+</html>
